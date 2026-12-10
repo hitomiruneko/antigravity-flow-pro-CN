@@ -27,14 +27,14 @@ Then manage or toggle the plugin on Antigravity's Customizations page.
 
 ## Included Customizations
 
-### Rules (`rules/AGENTS.md`)
-Always-on operating contract when the plugin is enabled:
-- Opens `https://flow.google.com/` directly (avoiding legacy redirect hops) and delegates all Flow UI operations to Antigravity's built-in `browser` subagent (`Model: "flash"`), reusing the same tab/session via `send_message`.
-- Runs a **Fast-Path Authentication Check** using above-the-fold visual, DOM (`Account details`, `+ New project`, `/project/<id>`), and network (`batchexecute` HTTP `200`) signals to skip unnecessary sign-in prompts when already signed in.
-- Supports **Checkpoint Mode** (default: reads live `Generating will use <N> credits` and confirms before clicking `Start generation` or paid `4K Upscaled · 50 credits` exports) and **Full-Auto Mode** (automatically triggered from prompt cues like `"auto mode"`, `"full-auto"`, `"run unattended"`, or equivalent phrasing in any language).
+### Rules (`rules/AGENTS.md`) & Shared References (`references/`)
+Compact always-on operating contract (slimmed to minimize global context outside Flow tasks) paired with an on-demand `zh-CN` UI glossary:
+- Opens `https://flow.google.com/` directly (avoiding legacy redirect hops) and delegates all Flow UI operations to Antigravity's built-in `browser` subagent (`Model: "flash"` by default), reusing the same tab/session via `send_message` (with a batched multi-subagent exception for `flow-sync`).
+- Runs a **Fast-Path Authentication Check** using above-the-fold visual/DOM signals (`Account details`, `+ New project`, `/project/<id>`, with `batchexecute` HTTP `200` as an auxiliary check) to skip unnecessary sign-in prompts when already signed in.
+- Supports **Checkpoint Mode** (default: reads live `Generating will use <N> credits` and confirms before video generations, paid image generations, `Extend`, inline video edits, paid tool actions, or `4K Upscaled · 50 credits` exports) and **Full-Auto Mode** (triggered only by explicit unattended phrasing like `"auto mode"`, `"full-auto"`, or `"run unattended"` — `"batch"` alone does not imply `auto`).
 - Enforces hard safety pauses for Google sign-in, CAPTCHA, and quota/payment walls.
-- Standardizes local file staging for uploads (`browser_sandbox/uploads/`) and visual references (`browser_sandbox/references/`).
-- Preserves the user's active Chinese UI (`zh-CN`) during creative workflows with a verified EN ↔ `zh-CN` control glossary and `ariaSnapshot()`-first matching, plus clean state re-reading after manual user edits in the browser pane.
+- Standardizes local file staging for uploads (`browser_sandbox/uploads/`, single-segment filename) and visual references (`browser_sandbox/references/`, full path).
+- Preserves the user's active Chinese UI (`zh-CN`) during creative workflows, loads [`references/zh-cn-glossary.md`](./references/zh-cn-glossary.md) on demand (forwarding needed labels into `browser` subagent prompts with `ariaSnapshot()`-first matching), and re-reads live DOM state after manual user edits in the browser pane.
 
 ### Skills (`skills/`)
 1. **`flow-director`** — Turn a story idea, brief, or script into a structured `storyboard.md` with consistent Characters/Ingredients, cinematic prompts (with in-prompt camera choreography), native audio cues, and Flow model choices (`Omni 1.2 Flash`, `Veo 3.1 - Lite`, `Nano Banana 3` with 14 image aspect ratios; includes `references/veo-prompt-guide.md`).

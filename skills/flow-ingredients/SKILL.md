@@ -16,8 +16,9 @@ Manage Google Flow projects and build a consistent library of **Ingredients** (`
 Follow the plugin rules in `rules/AGENTS.md` for:
 - Browser subagent delegation (`TypeName: "browser"`, `Model: "flash"`) and session reuse via `send_message`.
 - Fast-Path Authentication Check directly at `https://flow.google.com/`.
-- Autonomy mode (`checkpoint` by default; `auto` when requested in the prompt).
+- Autonomy mode (`checkpoint` by default; `auto` when explicitly requested for unattended execution).
 - Hard pauses for Google sign-in, CAPTCHA, or credit/payment blocks.
+- Chinese UI (`zh-CN`): When operating a Chinese Flow tab, read [`PLUGIN_ROOT/references/zh-cn-glossary.md`](../../references/zh-cn-glossary.md) (in parallel with this skill if `zh-CN` is already known, or after a read-only `ariaSnapshot()` confirms `zh-CN`) and forward needed `zh-CN` control labels explicitly to the `browser` subagent.
 
 ## Workflow
 

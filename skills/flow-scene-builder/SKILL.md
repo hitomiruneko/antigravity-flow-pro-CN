@@ -21,6 +21,7 @@ Follow `rules/AGENTS.md`:
 - Respect `checkpoint` vs. `auto` mode:
   - Creating a scene, adding/reordering existing clips (`Add to scene`, `Add clip`), `Save frame`, and `Download media` do **not** consume credits and can run directly.
   - **`Extend`** and inline video edits (`"Describe how to edit this video..."`) invoke video generation and **do** consume credits — confirm first in `checkpoint` mode, or run directly in `auto` mode.
+- Chinese UI (`zh-CN`): When operating a Chinese Flow tab, read [`PLUGIN_ROOT/references/zh-cn-glossary.md`](../../references/zh-cn-glossary.md) (in parallel with this skill if `zh-CN` is already known, or after a read-only `ariaSnapshot()` confirms `zh-CN`) and forward needed `zh-CN` control labels explicitly to the `browser` subagent.
 
 ## Workflow
 

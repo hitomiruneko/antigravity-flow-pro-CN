@@ -16,8 +16,9 @@ Drive Google Flow (`https://flow.google.com`) via Antigravity's built-in `browse
 
 Follow `rules/AGENTS.md`:
 - Reuse the active Flow `browser` subagent (`send_message`) whenever one is already open; otherwise invoke a new `browser` subagent (`Model: "flash"`) directly at `https://flow.google.com/` and apply the Fast-Path Authentication Check before pausing for login.
-- Respect the detected autonomy mode (`checkpoint` by default; `auto` when the user prompt requests full-auto execution).
+- Respect the detected autonomy mode (`checkpoint` by default; `auto` only when explicitly requested for unattended execution — `"batch"` alone does not imply `auto`).
 - Always pause for Google sign-in, CAPTCHA, or credit/payment blocks (`PAYMENT_REQUIRED`).
+- Chinese UI (`zh-CN`): When operating a Chinese Flow tab, read [`PLUGIN_ROOT/references/zh-cn-glossary.md`](../../references/zh-cn-glossary.md) (in parallel with this skill if `zh-CN` is already known, or after a read-only `ariaSnapshot()` confirms `zh-CN`) and forward needed `zh-CN` control labels explicitly to the `browser` subagent.
 
 ## Workflow
 
@@ -27,8 +28,8 @@ Determine what is being generated:
 - **Single shot**: Prompt (including explicit camera direction and audio cues, since Flow has no separate Camera Control menu), Video type (`Ingredients` for Text-to-Video / Ingredients-to-Video, or `Frames` for Start/End keyframe animation — or `Animate` directly on an image asset), Ingredients (`@handles`), keyframes (if any), aspect ratio (`16:9` or `9:16`), model (`Omni 1.2 Flash`, `Veo 3.1 - Lite`, or `Veo 3.1 - Lite [Lower Priority]` when available on ULTRA), resolution (`360p` / `720p` for `Omni 1.2 Flash`), duration (`3s`–`15s` slider for `Omni 1.2 Flash`, default `8s`; fixed `720p · 8s` for `Veo 3.1 - Lite`), and output count (`x1`–`x4`).
 - **Batch from `storyboard.md`**: Read the shot list (`S01..Sn`) and note which shots are still pending.
 - **Autonomy mode**:
-  - Check the user's current prompt (and `storyboard.md` header) for full-auto cues in any language (e.g., `"auto mode"`, `"full-auto"`, `"run unattended"`, `"batch without asking"`).
-  - Default to `checkpoint` mode if unspecified.
+  - Check the user's current prompt (and `storyboard.md` header) for explicit unattended/full-auto cues in any language (e.g., `"auto mode"`, `"full-auto"`, `"run unattended"`, `"batch without asking"`; asking for a `"batch"` alone does not trigger `auto`).
+  - Default to `checkpoint` mode if unspecified, and keep the user's chosen mode active across subsequent steps.
 
 ### Step 2: Stage Local Keyframes (If Using `Video` -> `Frames`)
 

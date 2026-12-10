@@ -20,6 +20,7 @@ Follow `rules/AGENTS.md`:
 - Respect `checkpoint` vs. `auto` mode:
   - Browsing tools and **building a new custom tool in `Create tool`** currently cost **0 credits** (`"Creating tools does not currently cost credits"`).
   - Running generative steps inside an opened tool may consume credits depending on the underlying model — confirm first in `checkpoint` mode when a tool action triggers paid generation.
+- Chinese UI (`zh-CN`): When operating a Chinese Flow tab, read [`PLUGIN_ROOT/references/zh-cn-glossary.md`](../../references/zh-cn-glossary.md) (in parallel with this skill if `zh-CN` is already known, or after a read-only `ariaSnapshot()` confirms `zh-CN`) and forward needed `zh-CN` control labels explicitly to the `browser` subagent.
 
 ## Workflow A: Run an Existing Flow Tool (`Explore tools`)
 

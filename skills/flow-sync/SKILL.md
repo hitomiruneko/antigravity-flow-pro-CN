@@ -21,7 +21,7 @@ Keep the `antigravity-flow` plugin synchronized with the live **Google Flow** we
    - **Add** newly launched models, modes, tools, or workflows (creating a new skill if a major standalone capability emerges).
    - **Fix** renamed buttons, changed navigation paths, updated credit costs, and altered settings popovers.
    - **Prune** features, models (e.g., retired `Leaving <Date>` models), and controls that no longer exist in the live UI so agents never waste steps hunting for dead elements.
-4. **Canonical English Docs + Verified `zh-CN` Glossary**: Keep skill instructions (`plugin.json`, `README.md`, `skills/`) in English using verbatim `?hl=en` labels as the canonical reference, while maintaining the verified `zh-CN` UI control glossary in `rules/AGENTS.md` (Section 6) for Chinese-locale creative workflows. Always launch `flow-sync` audit routes with `?hl=en` from Round 1 (e.g., `https://flow.google.com/?hl=en`) to read verbatim English UI strings without modifying the user's account language settings and without needing a second verification pass.
+4. **Canonical English Docs + On-Demand `zh-CN` Glossary**: Keep `plugin.json`, `README.md`, `rules/AGENTS.md`, and all files under `skills/` strictly in English using verbatim `?hl=en` labels as the canonical reference, while maintaining the verified `zh-CN` UI control glossary in `PLUGIN_ROOT/references/zh-cn-glossary.md`. Always launch `flow-sync` audit routes with `?hl=en` from Round 1 (e.g., `https://flow.google.com/?hl=en`) to read verbatim English UI strings without modifying the user's account language settings. Whenever an English-only `?hl=en` audit discovers a new or renamed control, do **not** mark an unverified Chinese translation as verified in `references/zh-cn-glossary.md` — either verify it live in `zh-CN` or tag it `Unverified`.
 
 ## Workflow
 
@@ -66,7 +66,7 @@ Include these exact operational rules in Batch A, B, and C prompts to keep execu
 
 ### Step 3: Produce a Structured Drift Diff
 
-Compare the live browser report against the plugin's current files (`rules/AGENTS.md`, `skills/*/SKILL.md`, `skills/*/references/*.md`, `plugin.json`, `README.md`) and classify every difference into 4 buckets:
+Compare the live browser report against the plugin's current files (`rules/AGENTS.md`, `references/zh-cn-glossary.md`, `skills/*/SKILL.md`, `skills/*/references/*.md`, `plugin.json`, `README.md`) and classify every difference into 4 buckets:
 
 - **Added**: New models, UI modes, tools, export tiers, or workflows present on Flow Web but missing from the plugin.
 - **Changed**: Renamed buttons/menus, shifted routes, updated default models, or changed credit costs.
@@ -76,7 +76,8 @@ Compare the live browser report against the plugin's current files (`rules/AGENT
 ### Step 4: Patch & Prune Plugin Files
 
 Apply targeted edits across the plugin:
-- Update `rules/AGENTS.md` if entry URLs, auth signals, credit-gating actions, or sandbox constraints changed.
+- Update `rules/AGENTS.md` if entry URLs, auth signals, credit-gating actions, or sandbox constraints changed (keep it concise and strictly English).
+- Update `references/zh-cn-glossary.md` if UI control labels were added, renamed, or removed (mark any English-only addition `Unverified` until observed live in `zh-CN`).
 - Update `skills/flow-director/`, `skills/flow-ingredients/`, `skills/flow-generate/`, `skills/flow-scene-builder/`, and `skills/flow-tools/` (and their `references/`) to reflect all **Added** and **Changed** items and **delete** all **Removed / Obsolete** instructions.
 - If Flow introduced a major new top-level capability that does not fit any existing skill, scaffold a new `skills/flow-<capability>/SKILL.md` and document it in `README.md`.
 - Update `plugin.json` (`version` bump if appropriate, `description`, `suggestedPrompts`) and update the baseline snapshot date and changelog notes in [Audit Checklist](./references/audit-checklist.md).
@@ -84,7 +85,7 @@ Apply targeted edits across the plugin:
 ### Step 5: Verify Integrity & Plugin Discovery
 
 Run both checks before reporting completion:
-1. **Language hygiene check**: Verify `plugin.json`, `README.md`, and all files under `skills/` remain strictly English (CJK characters are permitted only inside the verified `zh-CN` UI glossary section of `rules/AGENTS.md`).
+1. **Language hygiene check**: Verify every file in the plugin repository has zero CJK characters **except** the single exact plugin-root-relative path `references/zh-cn-glossary.md` (do not whitelist by basename; `rules/AGENTS.md`, `plugin.json`, `README.md`, and all `skills/**` files must remain strictly English).
 2. **Plugin loader verification**: Run `agy plugin validate . --strict` and `agy plugin list` (or `lsrpc GetAllPlugins` where installed) to confirm `antigravity-flow` loads cleanly with all expected skills and `rules/AGENTS.md`.
 
 ### Step 6: Report the Sync Changelog
