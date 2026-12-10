@@ -34,6 +34,7 @@ Always-on operating contract when the plugin is enabled:
 - Supports **Checkpoint Mode** (default: reads live `Generating will use <N> credits` and confirms before clicking `Start generation` or paid `4K Upscaled · 50 credits` exports) and **Full-Auto Mode** (automatically triggered from prompt cues like `"auto mode"`, `"full-auto"`, `"run unattended"`, or equivalent phrasing in any language).
 - Enforces hard safety pauses for Google sign-in, CAPTCHA, and quota/payment walls.
 - Standardizes local file staging for uploads (`browser_sandbox/uploads/`) and visual references (`browser_sandbox/references/`).
+- Preserves the user's active Chinese UI (`zh-CN`) during creative workflows with a verified EN ↔ `zh-CN` control glossary and `ariaSnapshot()`-first matching, plus clean state re-reading after manual user edits in the browser pane.
 
 ### Skills (`skills/`)
 1. **`flow-director`** — Turn a story idea, brief, or script into a structured `storyboard.md` with consistent Characters/Ingredients, cinematic prompts (with in-prompt camera choreography), native audio cues, and Flow model choices (`Omni 1.2 Flash`, `Veo 3.1 - Lite`, `Nano Banana 3` with 14 image aspect ratios; includes `references/veo-prompt-guide.md`).

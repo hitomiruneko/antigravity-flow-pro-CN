@@ -21,7 +21,7 @@ Keep the `antigravity-flow` plugin synchronized with the live **Google Flow** we
    - **Add** newly launched models, modes, tools, or workflows (creating a new skill if a major standalone capability emerges).
    - **Fix** renamed buttons, changed navigation paths, updated credit costs, and altered settings popovers.
    - **Prune** features, models (e.g., retired `Leaving <Date>` models), and controls that no longer exist in the live UI so agents never waste steps hunting for dead elements.
-4. **English-Only Repository & Direct `?hl=en` Entry**: Keep all plugin source files (`plugin.json`, `README.md`, `rules/`, `skills/`, `references/`) strictly in English. Always launch `flow-sync` audit routes with `?hl=en` from Round 1 (e.g., `https://flow.google.com/?hl=en`) to read verbatim English UI strings without modifying the user's account language settings and without needing a second verification pass.
+4. **Canonical English Docs + Verified `zh-CN` Glossary**: Keep skill instructions (`plugin.json`, `README.md`, `skills/`) in English using verbatim `?hl=en` labels as the canonical reference, while maintaining the verified `zh-CN` UI control glossary in `rules/AGENTS.md` (Section 6) for Chinese-locale creative workflows. Always launch `flow-sync` audit routes with `?hl=en` from Round 1 (e.g., `https://flow.google.com/?hl=en`) to read verbatim English UI strings without modifying the user's account language settings and without needing a second verification pass.
 
 ## Workflow
 
@@ -84,8 +84,8 @@ Apply targeted edits across the plugin:
 ### Step 5: Verify Integrity & Plugin Discovery
 
 Run both checks before reporting completion:
-1. **English-only check**: Verify zero CJK/non-English characters exist in the plugin repository.
-2. **Plugin loader verification**: Re-run Antigravity's plugin inventory (`lsrpc GetAllPlugins`) and confirm `antigravity-flow` loads cleanly with all expected skills and `rules/AGENTS.md`.
+1. **Language hygiene check**: Verify `plugin.json`, `README.md`, and all files under `skills/` remain strictly English (CJK characters are permitted only inside the verified `zh-CN` UI glossary section of `rules/AGENTS.md`).
+2. **Plugin loader verification**: Run `agy plugin validate . --strict` and `agy plugin list` (or `lsrpc GetAllPlugins` where installed) to confirm `antigravity-flow` loads cleanly with all expected skills and `rules/AGENTS.md`.
 
 ### Step 6: Report the Sync Changelog
 
