@@ -1,42 +1,40 @@
 # Google Flow Live UI Audit Checklist
 
-- **Last Calibrated**: `2026-11-20`
-- **Latest Changelog Observed**: `11/19/2026 — Faster Flow Agent and smarter search in your projects` (`https://flow.google.com/changelogs`)
-- **Active Deprecations to Watch (Retiring Dec 5, 2026)**:
-  - `Omni 1.1 Flash` (`Leaving Dec 5`) — prune after Dec 5, 2026
-  - `Veo 3.1 - Fast` (`Leaving Dec 5`) — prune after Dec 5, 2026
-  - `Veo 3.1 - Quality` (`Leaving Dec 5`) — prune after Dec 5, 2026
+- **Last Calibrated**: `2026-12-10`
+- **Latest Changelog Observed**: `12/4/2026 — Side-by-side Tools and more aspect ratios for image generation` (`https://flow.google.com/changelogs`)
+- **Active Deprecations to Watch**: None observed as of `2026-12-10`.
+  - *Pruned on `2026-12-10`*: `Omni 1.1 Flash`, `Veo 3.1 - Fast`, `Veo 3.1 - Quality` (retired after Dec 5, 2026), `Nano Banana Pro` (superseded by `Nano Banana 3`), and `@` picker `Avatars` tab (replaced by `Style`).
 
 ## 7 Canonical Audit Surfaces (Strictly Read-Only, Zero Credits)
 
 1. **Dashboard (`https://flow.google.com/`)**
-   - Verify canonical URL (no forced `accounts.google.com` hop when signed in).
-   - Verify signed-in signals: `Account details` button (avatar + tier badge), `+ New project`, `Sort projects`, `/project/<id>` cards, `batchexecute` HTTP `200`.
-   - Record promotional banners and top-level nav links (`Flow Music`, `Flow TV`, etc.).
+   - Verify canonical URL (no forced `accounts.google.com` hop when signed in; `/?pli=1` may appear immediately post-auth).
+   - Verify signed-in signals: `Account details` button (avatar + `PRO`/`ULTRA` tier badge, credits, `Visible watermark` toggle), `+ New project`, `Sort projects` (`Last modified`, `Date created`, `Title (A-Z)`, `Title (Z-A)`), `/project/<id>` cards, `batchexecute` HTTP `200`.
+   - Record promotional banners (as of `2026-12-10`: `Introducing Nano Banana 3`, `Meet the new image editor`, `Layer extraction and SVGs, now in Flow Tools`) and top-level nav links (`Flow Music`, `Flow TV`, Discord/Instagram/X, `Help`).
 
 2. **Changelogs (`https://flow.google.com/changelogs`)**
    - Record all entries newer than `Last Calibrated`.
    - Flag new models, UI redesigns, credit pricing changes, and deprecation announcements.
 
 3. **Project Workspace (`/project/<id>`)**
-   - Top bar: `Home`, editable title, `More options for the project`, `Search`, `Filtering and sorting options`, `+` (`Add media menu`: `Upload`, `New collection`, `Create character`, `New scene`), `Settings`, `More options` (`Download project`, `View all changelogs`, etc.), `Account details` (credits & watermark toggle).
-   - Left sidebar: `All media`, `Videos`, `Characters`, `Scenes`, `Library` (`+ Create collection`), `Tools`, `Create tool`, `Trash`.
-   - Composer: `Flow Agent` toggle (`aria-pressed`) vs. Manual Mode.
+   - Top bar: `Home`, editable title, `More options for the project`, `Search`, `Filtering and sorting options` (`Type`, `Aspect ratio`, `Creation`, `Duration` `3s`–`15s`, `Resolution` `720p`/`360p`/`2k`/`1k`, `Sort`), `+` (`Add media menu`: `Upload`, `New collection`, `Create character`, `New scene`), `Settings` (`View mode` `Grid`/`Batch`, `Grid size`, hover sound/silent video/tile details/clear prompt/detect objects toggles), `More options` (`Download project`, `View all changelogs`, etc.), `Account details`.
+   - Left sidebar: `All media`, `Images` / `Videos` / `Uploads` (dynamic when non-empty), `Characters`, `Scenes`, `Library` (`+ Create collection`), `Tools`, `Create tool`, `Trash`.
+   - Composer & Side-by-Side `Flow Agent`: `Flow Agent` toggle (`aria-pressed`) vs. Manual Mode; resizable side-by-side `Flow Agent` panel with `Agent settings` (`Confirm before generating`: `Always`/`Never`, `Defaults`: `Nano Banana 3` / `Omni 1.2 Flash`, `Memory`: `Add new`).
 
 4. **Generation Settings (`Settings trigger` in Manual Mode)**
-   - **`Image` mode**: Aspect ratios (`16:9`, `4:3`, `1:1`, `3:4`, `9:16`), Models (`Nano Banana Pro`, `Nano Banana 2 Lite`, `Nano Banana 2.1`), `Thinking level` (`Low`/`Medium`/`High`), output counts (`x1`–`x4`), live credit readout.
-   - **`Video` mode**: `Video type` (`Frames`, `Ingredients`), Aspect ratios (`16:9`, `9:16`), Models (`Omni 1.2 Flash`, `Veo 3.1 - Lite`, `Veo 3.1 - Lite [Lower Priority]`, plus check deprecation status of `Omni 1.1 Flash`, `Veo 3.1 - Fast`, `Veo 3.1 - Quality`), resolutions (`360p`/`720p`), durations (`4s`–`10s` / slider), output counts (`x1`–`x4`), live credit readout.
+   - **`Image` mode**: 14 aspect ratios (`8:1 Wide banner`, `4:1 Panoramic`, `21:9 Cinematic`, `16:9 Widescreen`, `3:2 Photo`, `4:3 TV`, `5:4 Print`, `1:1 Profile`, `1:8 Skyscraper`, `1:4 Tall banner`, `9:16 Stories`, `2:3 Poster`, `3:4 Portrait`, `4:5 Social`), Models (`Nano Banana 3`, `Nano Banana 2.1`, `Nano Banana 2 Lite`), `Image resolution` (`1k`/`2k` on `Nano Banana 3` only), `Thinking level` (`Low`/`Medium`/`High` on `Nano Banana 3` and `2.1`), output counts (`x1`–`x4`), live credit readout (`0 credits` on PRO/ULTRA).
+   - **`Video` mode**: `Video type` (`Frames`, `Ingredients`), Aspect ratios (`16:9`, `9:16`), Models (`Omni 1.2 Flash`, `Veo 3.1 - Lite`, plus `Veo 3.1 - Lite [Lower Priority]` on ULTRA if present; check for any new models or `Leaving <Date>` badges), `Omni 1.2 Flash` resolutions (`360p`/`720p`) & duration slider (`3s`–`15s`, default `8s`), `Veo 3.1 - Lite` fixed `720p · 8s` (`10 credits` per `x1` on PRO), output counts (`x1`–`x4`), live credit readout.
    - Check if any dedicated Camera Control or Audio panel has been introduced.
 
 5. **Characters & Ingredients (`/project/<id>/character` & `+` / `@` Picker)**
-   - `@` picker filter tabs: `All`, `Images`, `Videos`, `Voices`, `Characters`, `Avatars`, `Uploads`, plus `Upload media` and `Add to prompt`.
-   - Character creator (`/project/<id>/character`): 6 archetypes, model selector, `Upload`, `Add from project`, `Done`.
+   - `@` / `+` picker: `Select project`, filter tabs (`All`, `Style`, `Images`, `Videos`, `Voices`, `Characters`, `Uploads`), `Search assets`, `Sort assets` (`Recent`, `Most used`, `Newest`, `Oldest`, `Favorites`), `Upload media`, `Add to prompt`.
+   - Character creator (`/project/<id>/character`): 6 archetypes, model selector (`Nano Banana 3`, `Nano Banana 2.1`, `Nano Banana 2 Lite`), `Upload`, `Add from project`, `Done`.
 
-6. **Scenes, Clip Editor (`/project/<id>/edit/<clipId>`) & Download Submenu**
-   - Card `More options`: `Favorite`, `Reuse prompt`, `Add to scene`, `Add to prompt`, `Download`, `Copy`, `Rename`, `Share`, `Publish to YouTube`, `Set project cover`, `Flag output`, `Move to trash`.
-   - `Download` submenu: `270p Animated GIF`, `720p Original size`, `1080p Upscaled`, `4K Upscaled · 50 credits`.
-   - Editor controls: `Save frame`, timeline `Add clip` / `Extend`, bottom `"Describe how to edit this video..."` models, `Download media`, `Done editing scene`.
+6. **Scenes, Clip/Image Editor (`/project/<id>/edit/<clipId>`) & Download Submenu**
+   - Image card `More options`: `Favorite`, `Animate`, `Add to prompt`, `Download`, `Copy`, `Rename`, `Set project cover`, `Move to trash`.
+   - Image editor (`Image stage actions`): `Edit` (`Select`, `Crop` [`16:9 Landscape`, `9:16 Portrait`, `1:1 Square`, `Freeform`], `"What do you want to change?"`, `Nano Banana 3`) | `Animate` (`Image ingredient`, `End`, `"How should this image move?"`, `Omni 1.2 Flash`), plus `Show asset info`, `Download media`, `Hide history`, `Done editing`.
+   - Video card `More options`, `Download` 4-tier submenu (`270p Animated GIF`, `720p Original size`, `1080p Upscaled`, `4K Upscaled · 50 credits`), and Video/Scene editor controls (`Save frame`, `Add clip`, `Extend`, `"Describe how to edit this video..."`, `Done editing scene`). *(Note: Retained from `2026-11-20` baseline during the `2026-12-10` audit because audited projects contained 0 generated videos/scenes under zero-credit constraints; re-verify whenever a project with generated videos is available.)*
 
 7. **Tools (`/project/<id>/tools`) & Create tool (`/project/<id>/create-tool`)**
-   - `Explore tools` tabs: `My Tools`, `Community`, `Templates` (`Image`, `Video`, `Prompting`, `Experimental`).
-   - `Create tool` starter presets (`Voice over`, `Time stretcher`, `Style morph`) and credit cost notice (`"Creating tools does not currently cost credits."`).
+   - `Explore tools` tabs: `My Tools`, `Community`, `Templates` (42 tools across 5 sections: `Nano Banana 3 tools` [8], `Image` [8], `Video` [10], `Prompting` [5], `Experimental` [11]; side-by-side workspace support).
+   - `Create tool`: rotating 3 starter presets from pool (`Voice over`, `Time stretcher`, `Style morph`, `Image filter`) and credit cost notice (`"Creating tools does not currently cost credits."`).

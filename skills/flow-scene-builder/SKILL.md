@@ -50,6 +50,8 @@ Instruct the `browser` subagent:
   - In `auto` mode: Open the timeline **`Add clip`** menu -> select **`Extend`**, enter the continuation prompt, trigger generation, and verify the new segment attaches cleanly to the timeline.
 - **In-place Video Edit** (consumes credits):
   - In the editor's bottom composer (`"Describe how to edit this video..."`), optionally attach Ingredients via `+`, choose `Select model family` (`Omni 1.2 Flash`), and confirm (in `checkpoint` mode) or click **`Start generation`** (in `auto` mode).
+- **In-place Image Edit & Animate** (when opening an image asset at `/project/<projectId>/edit/<assetId>`):
+  - Use `Image stage actions` to switch between **`Edit`** (`Select`, `Crop` [`16:9 Landscape`, `9:16 Portrait`, `1:1 Square`, `Freeform`], and inline `"What do you want to change?"` powered by `Nano Banana 3`) and **`Animate`** (`Image ingredient` + optional `End` frame, `"How should this image move?"` powered by `Omni 1.2 Flash`, which consumes video credits — confirm first in `checkpoint` mode). Use `Hide history` / `Done editing` in the top bar when finished.
 
 ### Step 4: Preview & Download Final Video
 

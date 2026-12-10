@@ -24,7 +24,7 @@ Follow `rules/AGENTS.md`:
 ### Step 1: Resolve Shot Specification(s) & Autonomy Mode
 
 Determine what is being generated:
-- **Single shot**: Prompt (including explicit camera direction and audio cues, since Flow has no separate Camera Control menu), Video type (`Ingredients` for Text-to-Video / Ingredients-to-Video, or `Frames` for Start/End keyframe animation), Ingredients (`@handles`), keyframes (if any), aspect ratio (`16:9` or `9:16`), model (`Omni 1.2 Flash`, `Veo 3.1 - Lite [Lower Priority]`, `Veo 3.1 - Lite`, etc.), resolution (`360p` / `720p` for Omni), duration (`4s` / `6s` / `8s` / `10s`), and output count (`x1`–`x4`).
+- **Single shot**: Prompt (including explicit camera direction and audio cues, since Flow has no separate Camera Control menu), Video type (`Ingredients` for Text-to-Video / Ingredients-to-Video, or `Frames` for Start/End keyframe animation — or `Animate` directly on an image asset), Ingredients (`@handles`), keyframes (if any), aspect ratio (`16:9` or `9:16`), model (`Omni 1.2 Flash`, `Veo 3.1 - Lite`, or `Veo 3.1 - Lite [Lower Priority]` when available on ULTRA), resolution (`360p` / `720p` for `Omni 1.2 Flash`), duration (`3s`–`15s` slider for `Omni 1.2 Flash`, default `8s`; fixed `720p · 8s` for `Veo 3.1 - Lite`), and output count (`x1`–`x4`).
 - **Batch from `storyboard.md`**: Read the shot list (`S01..Sn`) and note which shots are still pending.
 - **Autonomy mode**:
   - Check the user's current prompt (and `storyboard.md` header) for full-auto cues in any language (e.g., `"auto mode"`, `"full-auto"`, `"run unattended"`, `"batch without asking"`).
@@ -44,11 +44,11 @@ Instruct the `browser` subagent to prepare the composer (without clicking `Start
 3. Click **`Settings trigger`** and configure:
    - **`Mode`**: `Video`
    - **`Video type`**:
-     - `Ingredients` (for pure Text-to-Video with nothing attached, or Ingredients-to-Video using `+` `Add ingredients to the prompt box` / typing `@` -> filter tabs `All` / `Images` / `Videos` / `Voices` / `Characters` / `Avatars` / `Uploads` -> `Add to prompt`)
-     - `Frames` (exposes `Start`, `Swap first and last frames`, and `End` slots in the prompt bar to upload or pick keyframes)
+     - `Ingredients` (for pure Text-to-Video with nothing attached, or Ingredients-to-Video using `+` `Add ingredients to the prompt box` / typing `@` -> `Select project` / `Sort assets` / filter tabs `All` / `Style` / `Images` / `Videos` / `Voices` / `Characters` / `Uploads` -> `Add to prompt`)
+     - `Frames` (exposes `Start`, `Swap first and last frames`, and `End` slots in the prompt bar to upload or pick keyframes; alternatively click `More options` -> **`Animate`** on any image card to jump straight into `Image ingredient` + `End` animation)
    - **Aspect ratio**: `16:9` or `9:16`
-   - **Model (`Select model family`)**: e.g., `Omni 1.2 Flash`, `Veo 3.1 - Lite [Lower Priority]` (0 credits on ULTRA), `Veo 3.1 - Lite`, or another requested model
-   - **Resolution & Length / Duration**: e.g., `360p` or `720p` and `Length` slider for `Omni 1.2 Flash`, or `4s` / `6s` / `8s` for `Veo 3.1`
+   - **Model (`Select model family`)**: `Omni 1.2 Flash`, `Veo 3.1 - Lite` (`10 credits` per `x1` on PRO), or `Veo 3.1 - Lite [Lower Priority]` (`0 credits` when available on ULTRA)
+   - **Resolution & Duration**: `Omni 1.2 Flash` supports `360p` / `720p` and a `3s`–`15s` duration slider (default `8s`; credits scale with resolution, duration, and output count); `Veo 3.1 - Lite` runs at fixed `720p · 8s` with no resolution or duration selector
    - **Output count**: `x1`, `x2`, `x3`, or `x4`
 4. Read the exact live credit indicator at the bottom of the Settings popover: **`Generating will use <N> credits`**.
 

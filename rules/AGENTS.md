@@ -39,7 +39,7 @@ Even in `auto` mode, always pause and hand control to the user when the `browser
 
 - **Google Sign-In / Authentication**: Protected auth origins cannot be automated. Ask the user to sign in inside the browser pane, then resume the same `browser` subagent via `send_message`.
 - **CAPTCHA / Anti-Bot Verification**: Never attempt to solve or bypass challenges. Pause and ask the user to complete verification.
-- **Credit / Quota Exhaustion or Payment Pages (`PAYMENT_REQUIRED`)**: Pause and ask the user to top up or adjust the model tier (e.g., switch from Veo Quality to Veo Fast/Lite).
+- **Credit / Quota Exhaustion or Payment Pages (`PAYMENT_REQUIRED`)**: Pause and ask the user to top up or adjust the model tier (e.g., switch from Omni 1.2 Flash 720p to Omni 1.2 Flash 360p or Veo 3.1 - Lite).
 
 ## 5. Local File Staging Contract
 

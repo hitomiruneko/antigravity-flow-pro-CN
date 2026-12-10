@@ -1,7 +1,7 @@
 {
   "name": "antigravity-flow",
   "displayName": "Google Flow",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Operate Google Flow (flow.google.com) through Antigravity's built-in browser: plan storyboards, manage Characters and Ingredients, generate Omni/Veo shots, assemble Scenes, run or build Flow Tools, and keep skills synced with live Flow updates.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
@@ -13,5 +13,5 @@
     "name": "WeZZard"
   },
   "homepage": "https://flow.google.com",
-  "repository": "https://github.com/WeZZard/antigravity-flow"
+  "repository": "https://github.com/hitomiruneko/antigravity-flow-pro-CN"
 }

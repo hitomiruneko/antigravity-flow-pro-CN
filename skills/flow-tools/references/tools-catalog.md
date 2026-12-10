@@ -1,8 +1,18 @@
-# Google Flow Tools Catalog (Calibrated 2026-11-20)
+# Google Flow Tools Catalog (Calibrated 2026-12-10)
 
-Live inventory of `/project/<projectId>/tools` (`Explore tools`) and `/project/<projectId>/create-tool` (`New tool`). Run the `flow-sync` skill whenever Flow updates its gallery to keep this catalog current.
+Live inventory of `/project/<projectId>/tools` (`Explore tools`, with side-by-side workspace support) and `/project/<projectId>/create-tool` (`New tool`). Run the `flow-sync` skill whenever Flow updates its gallery to keep this catalog current.
 
-## 1. Curated `Templates` Tab (34 Tools)
+## 1. Curated `Templates` Tab (42 Tools across 5 Sections)
+
+### Nano Banana 3 tools (8)
+- **SVG Editor** (Google): Transform images into SVG layers.
+- **Image Extract** (Google): Turn images into layers.
+- **Parallax Poster** (Google): Turn 2D posters into 2.5D scenes.
+- **Blueprint Editor** (Google): Redesign a space by editing its floorplan.
+- **Image Brush** (Google): Turn objects into brushes.
+- **Collage** (Google): Combine image cutouts to make collages.
+- **Sticker Maker** (Google): Design stickers on transparent backgrounds.
+- **Form Fill** (Google): Fill an object with text and images.
 
 ### Image (8)
 - **Simple Sketch** (Google): Turn any drawing into a stylized image.
@@ -58,7 +68,9 @@ Notable artist-built and community-featured tools available under `Community`:
 
 ## 3. `Create tool` (`/project/<id>/create-tool`) Starter Presets
 
+Flow displays a rotating set of 3 starter presets on load from its built-in pool, including:
 - **Voice over**: Record your voice over a video.
 - **Time stretcher**: Change video frame rate and clip speed.
 - **Style morph**: Use preset styles to reimagine your image.
+- **Image filter**: Explore different styles of your images.
 - **Pricing note**: `"Creating tools does not currently cost credits."`

@@ -25,8 +25,8 @@ Follow `rules/AGENTS.md`:
 
 ### Step 1: Select the Right Tool
 
-Consult [Flow Tools Catalog](./references/tools-catalog.md) to match the user's goal to the right tab and tool name:
-- **`Templates`** (34 curated tools across `Image`, `Video`, `Prompting`, and `Experimental`) — e.g., `Shot Explorer`, `Mask Magic`, `Transition Machine`, `Stringout Creator`, `Video Resizer`, `Type Overlays`, `Storyboard Studio`, `Whisk`.
+Consult [Flow Tools Catalog](./references/tools-catalog.md) to match the user's goal to the right tab and tool name (tools can also run **side-by-side** with the project asset grid and auto-save work in progress):
+- **`Templates`** (42 curated tools across 5 sections: `Nano Banana 3 tools`, `Image`, `Video`, `Prompting`, and `Experimental`) — e.g., `SVG Editor`, `Image Extract`, `Parallax Poster`, `Sticker Maker`, `Shot Explorer`, `Mask Magic`, `Transition Machine`, `Stringout Creator`, `Video Resizer`, `Type Overlays`, `Storyboard Studio`, `Whisk`.
 - **`Community`** (`Spotlight creatives` + community gallery) — e.g., `Character Poster`, `Character Arc`, `Pixel Machine`, `Lucid Glass`, `Pocket Studio`, `CaptionCast`, `ThumbnailForge`.
 - **`My Tools`** — previously created custom tools (`My creations`).
 
@@ -61,6 +61,6 @@ Before opening `Create tool`, clarify or draft a crisp specification covering:
 
 Instruct the `browser` subagent:
 1. Click **`Create tool`** in the left sidebar (or **`Create New`** under `My Tools`), opening `/project/<projectId>/create-tool` (`New tool`).
-2. Either click one of the starter presets (`Voice over`, `Time stretcher`, `Style morph`) or enter the custom specification into the bottom prompt box (`"Build a retro pixel effect app with a large upload drop zone and a settings sidebar."`).
+2. Either click one of the 3 rotating starter presets shown on load (from Flow's starter pool, e.g., `Voice over`, `Time stretcher`, `Style morph`, `Image filter`) or enter the custom specification into the bottom prompt box (`"Build a retro pixel effect app with a large upload drop zone and a settings sidebar."`).
 3. Click **`Start generation`** (0 credits) and wait for the generated mini-app to render.
 4. Visually inspect the generated tool UI, report any missing controls or layout issues, and offer to iterate on the tool prompt or run it on the user's project media.
